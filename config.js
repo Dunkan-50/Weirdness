@@ -34,6 +34,9 @@ window.PROPOSAL = {
     "Warning ⚠️: Excessive thinking about you detected ❤️.",
     "Connection status: Stable 📶❤️",
     "Current mood: Waiting for your reply 📱😌❤️",
-    "You've successfully bypassed my emotional firewall 🔥🛡️❤️."
+    "You've successfully bypassed my emotional firewall 🔥🛡️❤️.",
+    "Like a Sunflower 💐💐 you light up my world 🌍🌍",
+    "You may have fried my brain 🤯🤯🤯 fully",
+    "Hope you see some of this 😊😊😊"
 ]
 };
