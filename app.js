@@ -35,6 +35,8 @@
     const dialog = document.getElementById('photo-dialog');
     const large = document.getElementById('large-photo');
     const zoom = document.getElementById('photo-zoom');
+    const video = document.getElementById('memory-video');
+    const zoomLabel = document.querySelector('label[for="photo-zoom"]');
     let activePhoto = null;
     let manuallyPaused = reducedMotion;
     const pause = document.getElementById('pause-gallery');
@@ -49,28 +51,42 @@
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'memory-photo';
-      card.setAttribute('aria-label', `Open sample photograph ${index + 1} by ${photo.author}`);
+      card.setAttribute('aria-label', `${photo.type === "video" ? "Play video" : "Open photo"}: ${photo.caption}`);
       card.setAttribute('aria-haspopup', 'dialog');
       card.setAttribute('aria-pressed', 'false');
       card.style.setProperty('--angle', `${[-4,3,-2,4,-3][index % 5]}deg`);
       card.style.setProperty('--duration', `${9 + index % 7}s`);
       card.style.setProperty('--delay', `${-index * 1.3}s`);
       const img = document.createElement('img');
-      img.src = photo.src;
-      img.alt = `Sample photo ${index + 1} by ${photo.author}`;
+      const isVideo = photo.type === 'video';
+      img.src = isVideo ? photo.poster : photo.src;
+      if (isVideo) card.classList.add('video-card');
+      img.alt = photo.caption;
       img.loading = index < 10 ? 'eager' : 'lazy';
       img.width = 1000; img.height = 750;
       const caption = document.createElement('span');
       caption.className = 'caption'; caption.textContent = photo.caption;
       card.append(img, caption);
+      if (isVideo) {
+        const badge = document.createElement('span');
+        badge.className = 'video-badge'; badge.textContent = '▶ VIDEO';
+        badge.setAttribute('aria-hidden', 'true'); card.append(badge);
+      }
       card.addEventListener('click', () => {
         activePhoto = card;
         card.classList.add('pinned');
         card.setAttribute('aria-pressed', 'true');
-        large.src = photo.src; large.alt = img.alt;
+        large.hidden = isVideo; video.hidden = !isVideo;
+        zoom.hidden = isVideo; zoomLabel.hidden = isVideo;
+        document.querySelector('.zoom-stage').classList.toggle('video-stage', isVideo);
+        if (isVideo) {
+          video.src = photo.src; video.load();
+        } else { large.src = photo.src; large.alt = img.alt; }
         document.getElementById('photo-caption').textContent = photo.caption;
         const credit = document.getElementById('photo-credit');
-        credit.href = photo.source; credit.textContent = `Photo by ${photo.author} ↗`;
+        credit.hidden = !photo.source;
+        if (photo.source) { credit.href = photo.source; credit.textContent = photo.author ? `Photo by ${photo.author} ↗` : 'Photo source ↗'; }
+        else { credit.removeAttribute('href'); credit.textContent = ''; }
         resetZoom();
         dialog.showModal();
         document.body.style.overflow = 'hidden';
@@ -79,14 +95,15 @@
       });
       gallery.append(card);
     });
-    document.querySelector('.sample-label').textContent = `SAMPLE GALLERY · ${photos.length} PHOTOS`;
-    if (!photos.length) gallery.textContent = 'The sample photographs are not available yet.';
+    document.querySelector('.sample-label').textContent = `${photos.length} MEMORIES · A LITTLE US`;
+    if (!photos.length) gallery.textContent = 'The photographs are not available yet.';
     pause.addEventListener('click', () => { manuallyPaused = !manuallyPaused; setPause(); });
     document.getElementById('close-photo').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
-    dialog.addEventListener('close', () => { document.body.style.overflow = ''; setPause(); activePhoto?.focus({ preventScroll: true }); });
+    dialog.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); document.body.style.overflow = ''; setPause(); activePhoto?.focus({ preventScroll: true }); });
     document.getElementById('unpin-photo').addEventListener('click', () => { activePhoto?.classList.remove('pinned'); activePhoto?.setAttribute('aria-pressed', 'false'); dialog.close(); });
     zoom.addEventListener('input', () => { const percentage = Number(zoom.value) * 100; large.style.width = `${percentage}%`; large.style.height = `${percentage}%`; });
+    window.addEventListener('pagehide', () => video.pause());
     setPause();
   }
   if (page === 'choice') {
