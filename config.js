@@ -4,8 +4,6 @@ window.PROPOSAL = {
   question: "Will you be my girlfriend?",
   message: "I’d like a little more of this. More laughs, more memories, and more ordinary days with you.",
   comments: [
-    "I want to do this with you, for the good times 😊😊, the bad times 🫂🫂, and the times in between 😋😋",
-    "Learn about you and with you 📖📖, profess to see you grow 💐💐 and grow with you.",
     "No AI-generated feelings here 🤖❤️. Just me, overengineering a way to say I like you ⚙️💬.",
     "I tried debugging these feelings 🐛💻. Turns out, you're not a bug... you're a feature ✨❤️.",
     "Take your time ⏳💭. The butterflies on my side 🦋❤️ have already settled into production 🚀.",
@@ -37,5 +35,5 @@ window.PROPOSAL = {
     "Connection status: Stable 📶❤️",
     "Current mood: Waiting for your reply 📱😌❤️",
     "You've successfully bypassed my emotional firewall 🔥🛡️❤️."
-  ]
+]
 };
