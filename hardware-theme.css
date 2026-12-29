@@ -19,3 +19,14 @@ body[data-page=memories] .hardware-photo{opacity:.1}body[data-page=choice] .hard
 /* The closing dedication sits diagonally at the foot of the first chapter. */
 .welcome-main{padding-bottom:170px}.sunflower-note{display:block;right:var(--gutter);bottom:58px;max-width:290px;font-size:clamp(18px,1.7vw,24px);line-height:1.5;transform:rotate(-9deg);z-index:2}.sunflower-note i{font-size:25px;margin-top:7px}.chip-signature{margin-bottom:55px}@media(max-width:900px){.welcome-main{padding-bottom:40px}.sunflower-note{position:relative;right:auto;bottom:auto;justify-self:end;margin:30px 6px 48px;max-width:240px}.chip-signature{margin-bottom:0}}
 .video-card{background:#17262c;color:#e8dccb;border:1px solid #a6d8cb55}.video-card img{background:radial-gradient(ellipse,#34433f,#101922);padding:16px;object-fit:contain}.video-badge{position:absolute;left:16px;top:16px;border:1px solid #a6d8cb44;border-radius:4px;background:#101922e8;color:#e9d49e;padding:6px 9px;font:12px var(--mono);letter-spacing:1px}.zoom-stage.video-stage{overflow:hidden;background:#080b10}#memory-video{width:100%;height:100%;object-fit:contain;background:#080b10}
+
+.small-note.welcome-dedication {
+  width: fit-content;
+  max-width: min(100%, 58ch);
+  padding: 8px 12px;
+  border-left: 2px solid #c79f61;
+  border-radius: 4px;
+  background: #231b14;
+  color: #f3e5cb;
+  line-height: 1.65;
+}
